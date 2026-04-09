@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Funny Question</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background-color: #ffd6dc;
+        margin-top: 100px;
+    }
+
+    h1 {
+        color: #b3003c;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        font-size: 18px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        margin: 10px;
+    }
+
+    .yes-button {
+        background-color: green;
+        color: white;
+    }
+
+    .no-button {
+        background-color: red;
+        color: white;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Eliza can you send me your finest and sexiest pic of yourself?</h1>
+
+<button class="btn yes-button" onclick="handleYesClick()">Yes</button>
+<button class="btn no-button" onclick="handleNoClick()">No</button>
+
+<p id="response"></p>
+
+<script>
+    let messages = [
+        "Are you sure? 😏",
+        "Think again... 👀",
+        "Don't do this 😭",
+        "You’re making this harder 😅",
+        "Last chance 😤"
+    ];
+
+    let messageIndex = 0;
+
+    function handleNoClick() {
+        const yesButton = document.querySelector(".yes-button");
+        const response = document.getElementById("response");
+
+        response.textContent = messages[messageIndex];
+        messageIndex = (messageIndex + 1) % messages.length;
+
+        let currentSize = window.getComputedStyle(yesButton).fontSize;
+        currentSize = parseFloat(currentSize);
+
+        yesButton.style.fontSize = (currentSize * 1.5) + "px";
+        yesButton.style.padding = (currentSize * 1.2) + "px";
+    }
+
+    function handleYesClick() {
+        document.body.innerHTML = `
+            <h1>Yesss!! 😍🔥</h1>
+            <p>Now we're talking 😏</p>
+            <img src="catgif.gif" width="250">
+        `;
+    }
+</script>
+
+</body>
+</html>
